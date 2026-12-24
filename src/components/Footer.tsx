@@ -2,27 +2,25 @@ import './Footer.css';
 
 const Footer = () => {
   return (
-    <footer className="footer-container">
-      <div className="glass-strong footer-card hover-lift">
-        
-        <h2 className="title text-gradient neon-text-blue footer-title">LET'S CONNECT</h2>
-        
+    <footer className="footer">
+      <div className="footer-content">
+        <div className="footer-logo" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <img
+            src="/sj-logo.png"
+            alt="SJ Digital Creatures"
+            style={{ height: '28px', width: 'auto', background: '#fff', borderRadius: '8px', padding: '0.2rem 0.4rem' }}
+          />
+          <span className="footer-brand">SJ Digital Creatures</span>
+        </div>
         <div className="footer-links">
-
-          
-          <a href="https://www.linkedin.com/in/amr-sono/" target="_blank" rel="noopener noreferrer" className="footer-btn glass hover-lift hover-neon-glow-purple">
-            <span className="icon">👔</span> LinkedIn
-          </a>
-
-          <a href="mailto:amrsono@gmail.com" className="footer-btn glass hover-lift hover-neon-glow-pink">
-            <span className="icon">📧</span> amrsono@gmail.com
-          </a>
+          <a href="#mission">Mission</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-        
-        <div className="footer-bottom">
-          <p className="text-secondary">© {new Date().getFullYear()} SoNo QuaNTuM HuB. Engineered with React & WebGL.</p>
-        </div>
-
+      </div>
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} SJ Digital Creatures. All rights reserved.</p>
       </div>
     </footer>
   );
