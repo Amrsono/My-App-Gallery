@@ -30,7 +30,7 @@ app.get('/api/github/repos', async (req, res) => {
     const token = process.env.GITHUB_TOKEN;
     const headers = token ? { Authorization: `token ${token}` } : {};
 
-    const { data: repos } = await axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=20`, { headers });
+    const { data: repos } = await axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`, { headers });
     
     const processedRepos = await Promise.all(
       repos.filter(repo => !repo.fork && repo.name !== 'My-App-Gallery').map(async (repo) => {
