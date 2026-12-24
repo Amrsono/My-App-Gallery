@@ -1,5 +1,5 @@
 import './AppCard.css';
-import { getProposalUrl } from '../data/proposals';
+import { getCustomDescription, getProposalUrl } from '../data/proposals';
 
 export interface RepoData {
   id: string;
@@ -16,6 +16,7 @@ interface AppCardProps {
 
 const AppCard = ({ app }: AppCardProps) => {
   const proposalUrl = getProposalUrl(app.name);
+  const displayDescription = getCustomDescription(app.name) || app.description;
 
   return (
     <div className="glass-strong hover-lift" style={{ borderRadius: '2rem', padding: '2rem', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden', transition: 'all 0.4s' }}>
@@ -35,7 +36,7 @@ const AppCard = ({ app }: AppCardProps) => {
       <h3 className="neon-text-blue" style={{ position: 'relative', zIndex: 10, fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', transition: 'all 0.3s', minHeight: '3rem' }}>
         {app.name}
       </h3>
-      <p style={{ position: 'relative', zIndex: 10, color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, flexGrow: 1 }}>{app.description}</p>
+      <p style={{ position: 'relative', zIndex: 10, color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, flexGrow: 1 }}>{displayDescription}</p>
       
       <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1.5rem' }}>
         {app.languages.map(lang => (

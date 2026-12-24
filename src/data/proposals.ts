@@ -72,6 +72,14 @@ const PROPOSAL_MAP: Array<{ aliases: string[]; file: string }> = [
   },
 ];
 
+export function getCustomDescription(repoName: string): string | null {
+  const normalized = normalizeRepoName(repoName);
+  if (['go', 'golaunchos', 'launchos'].includes(normalized)) {
+    return 'Your entire Go-To-Market plan in one unified command center — combining delivery planning, marketing & visuals planning, AI-generated posts and blogs, targeted marketing messages & WhatsApp campaigns, and a built-in automated testing layer to take every launch from idea to live revenue.';
+  }
+  return null;
+}
+
 export function getProposalUrl(repoName: string): string | null {
   const normalized = normalizeRepoName(repoName);
   if (!normalized) return null;
