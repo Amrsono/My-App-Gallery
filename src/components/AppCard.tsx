@@ -1,4 +1,5 @@
 import './AppCard.css';
+import { getProposalUrl } from '../data/proposals';
 
 export interface RepoData {
   id: string;
@@ -14,6 +15,8 @@ interface AppCardProps {
 }
 
 const AppCard = ({ app }: AppCardProps) => {
+  const proposalUrl = getProposalUrl(app.name);
+
   return (
     <div className="glass-strong hover-lift" style={{ borderRadius: '2rem', padding: '2rem', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden', transition: 'all 0.4s' }}>
       
@@ -40,8 +43,9 @@ const AppCard = ({ app }: AppCardProps) => {
         ))}
       </div>
       
-      <div style={{ position: 'relative', zIndex: 10, marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+      <div style={{ position: 'relative', zIndex: 10, marginTop: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
         {app.homepage && <a href={app.homepage} target="_blank" rel="noopener noreferrer" className="gradient-modern neon-glow-purple hover-lift" style={{ padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none' }}>Live App</a>}
+        {proposalUrl && <a href={proposalUrl} target="_blank" rel="noopener noreferrer" className="glass hover-lift neon-glow-blue app-card-btn" style={{ padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none', color: 'var(--neon-blue)', border: '1px solid var(--neon-blue)' }}>Proposal</a>}
       </div>
     </div>
   );
