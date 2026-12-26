@@ -707,36 +707,74 @@
 }
 
 .tribal-ribbon {
-  width: clamp(72px, 9vw, 130px);
+  position: relative;
+  width: clamp(144px, 18vw, 260px);
   height: 100vh;
   overflow: hidden;
-  opacity: 0.72;
+  opacity: 0.82;
   background: linear-gradient(
     to bottom,
-    rgba(5, 7, 10, 0.75) 0%,
-    rgba(30, 35, 42, 0.32) 35%,
-    rgba(120, 130, 145, 0.14) 55%,
-    rgba(5, 7, 10, 0.8) 100%
+    rgba(5, 7, 10, 0.78) 0%,
+    rgba(30, 35, 42, 0.36) 35%,
+    rgba(148, 163, 184, 0.16) 55%,
+    rgba(5, 7, 10, 0.82) 100%
   );
-  animation: ribbonBreathe 8s ease-in-out infinite;
+  animation: ribbonBreathe 7s ease-in-out infinite;
+}
+
+.tribal-ribbon-track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 200%;
+  will-change: transform;
+}
+
+.tribal-ribbon-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(229, 231, 235, 0.12) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(156, 163, 175, 0.1) 55%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  animation: tribalShimmer 6s ease-in-out infinite;
 }
 
 .tribal-ribbon-left {
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  border-left: 1px solid rgba(209, 213, 219, 0.14);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  border-left: 1px solid rgba(229, 231, 235, 0.22);
 }
 
 .tribal-ribbon-right {
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  border-right: 1px solid rgba(209, 213, 219, 0.14);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  border-right: 1px solid rgba(229, 231, 235, 0.22);
 }
 
 .tribal-ribbon-svg {
   width: 100%;
-  height: 100%;
+  height: 50%;
+  min-height: 800px;
   display: block;
+  flex-shrink: 0;
+}
+
+.tribal-ink-group {
+  transform-origin: center center;
+  animation: tribalPulse 9s ease-in-out infinite;
+}
+
+.tribal-silver-flow {
+  stroke-dasharray: 28 18;
+  animation: silverDashFlow 5s linear infinite;
 }
 
 .tribal-ribbon-svg-right {
@@ -744,8 +782,23 @@
 }
 
 @keyframes ribbonBreathe {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 0.88; }
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes tribalShimmer {
+  0% { background-position: 0 -120%; }
+  100% { background-position: 0 220%; }
+}
+
+@keyframes tribalPulse {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.045); }
+}
+
+@keyframes silverDashFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -92; }
 }
 
 @media (max-width: 1180px) {
