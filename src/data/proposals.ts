@@ -72,6 +72,14 @@ const PROPOSAL_MAP: Array<{ aliases: string[]; file: string }> = [
   },
 ];
 
+export function getCustomTitle(repoName: string): string {
+  const normalized = normalizeRepoName(repoName);
+  if (normalized === 'horus') {
+    return 'Clouds';
+  }
+  return repoName;
+}
+
 export function getCustomDescription(repoName: string): string | null {
   const normalized = normalizeRepoName(repoName);
   if (['go', 'golaunchos', 'launchos'].includes(normalized)) {

@@ -1,5 +1,5 @@
 import './AppCard.css';
-import { getCustomDescription, getProposalUrl } from '../data/proposals';
+import { getCustomDescription, getCustomTitle, getProposalUrl } from '../data/proposals';
 
 export interface RepoData {
   id: string;
@@ -50,6 +50,7 @@ const detectMobilePlatforms = (languages: string[], description: string) => {
 
 const AppCard = ({ app }: AppCardProps) => {
   const proposalUrl = getProposalUrl(app.name);
+  const displayName = getCustomTitle(app.name);
   const displayDescription = getCustomDescription(app.name) || app.description;
   const { hasAndroid, hasIOS } = detectMobilePlatforms(app.languages, displayDescription || '');
 
@@ -72,12 +73,12 @@ const AppCard = ({ app }: AppCardProps) => {
           )}
         </div>
         <div className="gradient-modern neon-glow-blue hover-lift" style={{ width: '3rem', height: '3rem', borderRadius: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.25rem', flexShrink: 0 }}>
-          {app.name.charAt(0).toUpperCase()}
+          {displayName.charAt(0).toUpperCase()}
         </div>
       </div>
       
       <h3 className="neon-text-blue" style={{ position: 'relative', zIndex: 10, fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', transition: 'all 0.3s', minHeight: '3rem' }}>
-        {app.name}
+        {displayName}
       </h3>
       <p style={{ position: 'relative', zIndex: 10, color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, flexGrow: 1 }}>{displayDescription}</p>
       

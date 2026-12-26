@@ -251,6 +251,21 @@ function App() {
               </article>
             ))}
           </div>
+
+          <div className="go-tool-callout holo-card glass-strong hover-lift">
+            <div className="card-accent-bar" />
+            <p className="go-tool-text">
+              How we do it? .. we have our own{' '}
+              <a
+                href="https://go-gray-phi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="go-tool-link"
+              >
+                Go Tool
+              </a>
+            </p>
+          </div>
         </section>
 
         {/* Live GitHub Projects Portfolio */}

@@ -640,6 +640,40 @@
   color: var(--neon-blue);
 }
 
+/* Go Tool Callout */
+.go-tool-callout {
+  margin-top: 3rem;
+  padding: 2rem 2.25rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.go-tool-text {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.go-tool-link {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: #04121d;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--sj-teal), var(--sj-emerald));
+  box-shadow: 0 0 18px rgba(52, 201, 149, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.go-tool-link:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.6);
+}
+
 /* Contact Section */
 .contact-grid {
   display: grid;
