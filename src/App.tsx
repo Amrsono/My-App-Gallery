@@ -144,23 +144,35 @@ function App() {
       <main id="top" className="app-container">
         {/* Hero Section */}
         <header className="hero">
-          <div className="hero-badge glass">
-            <span className="hero-dot" />
-            AI-Native Software House & Venture Studio
-          </div>
-          <h1 className="hero-title text-gradient">
-            We Engineer Digital Solutions That Scale.
-          </h1>
-          <p className="hero-subtitle">
-            Out of the box Solutions designs, builds, and launches high-margin software products — from AI automation engines and SaaS platforms to modern marketplaces and enterprise web applications.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn-primary gradient-modern neon-glow-purple hover-lift">
-              Explore Live Portfolio
-            </a>
-            <a href="#contact" className="btn-secondary glass neon-glow-blue hover-lift">
-              Contact Our Team
-            </a>
+          <div className="hero-split">
+            <div className="hero-logo-stage" aria-hidden="true">
+              <div className="hero-logo-ring" />
+              <div className="hero-logo-ring hero-logo-ring-2" />
+              <div className="hero-logo-3d">
+                <img src="/logo.jpg" alt="Out of the box Solutions" className="hero-logo-img" />
+              </div>
+            </div>
+
+            <div className="hero-content">
+              <div className="hero-badge glass">
+                <span className="hero-dot" />
+                AI-Native Software House & Venture Studio
+              </div>
+              <h1 className="hero-title text-gradient">
+                We Engineer Digital Solutions That Scale.
+              </h1>
+              <p className="hero-subtitle">
+                Out of the box Solutions designs, builds, and launches high-margin software products — from AI automation engines and SaaS platforms to modern marketplaces and enterprise web applications.
+              </p>
+              <div className="hero-actions">
+                <a href="#projects" className="btn-primary gradient-modern neon-glow-purple hover-lift">
+                  Explore Live Portfolio
+                </a>
+                <a href="#contact" className="btn-secondary glass neon-glow-blue hover-lift">
+                  Contact Our Team
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="stats-row">

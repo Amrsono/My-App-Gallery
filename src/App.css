@@ -92,11 +92,116 @@
 
 /* Hero Section */
 .hero {
-  padding: 5.5rem 0 4.5rem;
-  text-align: center;
+  padding: 4.5rem 0 4.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.hero-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) 1.35fr;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-logo-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  perspective: 1100px;
+}
+
+.hero-logo-ring {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1px dashed rgba(34, 211, 238, 0.35);
+  animation: ringSpin 18s linear infinite;
+  pointer-events: none;
+}
+
+.hero-logo-ring-2 {
+  width: 320px;
+  height: 320px;
+  border-style: solid;
+  border-color: rgba(52, 201, 149, 0.16);
+  border-top-color: rgba(34, 211, 238, 0.55);
+  animation: ringSpinReverse 12s linear infinite;
+}
+
+.hero-logo-3d {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  border-radius: 38px;
+  overflow: hidden;
+  border: 1.5px solid rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(34, 211, 238, 0.25),
+    inset 0 0 24px rgba(34, 211, 238, 0.15);
+  transform-style: preserve-3d;
+  animation: boxFoldWrapSpin 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.hero-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes boxFoldWrapSpin {
+  0%, 10% {
+    transform: rotateX(0deg) rotateY(0deg) scale(1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(34, 211, 238, 0.24);
+  }
+  24% {
+    /* Fold inward */
+    transform: rotateX(58deg) rotateY(-28deg) scale(0.84);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 55px rgba(34, 211, 238, 0.45);
+  }
+  38% {
+    /* Wrap / unfold snap */
+    transform: rotateX(-22deg) rotateY(22deg) scale(1.06);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5), 0 0 60px rgba(52, 201, 149, 0.45);
+  }
+  50%, 62% {
+    transform: rotateX(0deg) rotateY(0deg) scale(1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(34, 211, 238, 0.28);
+  }
+  84% {
+    /* Full 360 degree rotation */
+    transform: rotateX(6deg) rotateY(360deg) scale(1.04);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), 0 0 65px rgba(34, 211, 238, 0.55);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(360deg) scale(1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(34, 211, 238, 0.24);
+  }
+}
+
+@keyframes ringSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
 .hero-badge {
@@ -145,9 +250,9 @@
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 0;
   animation: fadeUp 1s ease 0.22s both;
 }
 
@@ -593,6 +698,17 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
   .four-col-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
