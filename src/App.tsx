@@ -193,15 +193,23 @@ function App() {
             </p>
           </div>
           <div className="two-col-grid">
-            <article className="info-card glass-strong hover-lift">
-              <span className="reserved-pill">Reserved Section</span>
+            <article className="info-card holo-card glass-strong hover-lift">
+              <div className="card-accent-bar" />
+              <div className="holo-header">
+                <span className="holo-icon">✦</span>
+                <span className="holo-tag">CORE PURPOSE</span>
+              </div>
               <h3>Our Mission</h3>
               <p>
                 Empowering ambitious founders and enterprises with intelligent, production-ready software that transforms complex workflows into fast, scalable, and profitable digital products.
               </p>
             </article>
-            <article className="info-card glass-strong hover-lift">
-              <span className="reserved-pill">Reserved Section</span>
+            <article className="info-card holo-card glass-strong hover-lift">
+              <div className="card-accent-bar" />
+              <div className="holo-header">
+                <span className="holo-icon">◈</span>
+                <span className="holo-tag">FUTURE HORIZON</span>
+              </div>
               <h3>Our Vision</h3>
               <p>
                 To become a leading AI-native software house recognized for turning bold concepts into resilient digital ecosystems across global markets.
@@ -331,8 +339,12 @@ function App() {
             </p>
           </div>
           <div className="contact-grid">
-            <div className="info-card glass-strong">
-              <span className="reserved-pill">Reserved Details</span>
+            <div className="info-card holo-card glass-strong">
+              <div className="card-accent-bar" />
+              <div className="holo-header">
+                <span className="status-dot" />
+                <span className="holo-tag">ONLINE • READY TO BUILD</span>
+              </div>
               <h3>Let&apos;s Build Together</h3>
               <p>Replace these placeholders with your official company channels whenever you&apos;re ready.</p>
               <div className="contact-list">

@@ -38,7 +38,8 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
-  border: 1px solid rgba(34, 211, 238, 0.25);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  animation: logoPulse 4s ease-in-out infinite;
 }
 
 .brand-logo {
@@ -109,6 +110,7 @@
   letter-spacing: 0.03em;
   color: var(--electric-cyan);
   margin-bottom: 1.75rem;
+  animation: floatSlow 5s ease-in-out infinite;
 }
 
 .hero-dot {
@@ -117,6 +119,7 @@
   border-radius: 50%;
   background: var(--sj-emerald);
   box-shadow: 0 0 12px var(--sj-emerald);
+  animation: dotPing 2s ease-in-out infinite;
 }
 
 .hero-title {
@@ -126,6 +129,8 @@
   letter-spacing: -0.04em;
   max-width: 920px;
   margin: 0 0 1.5rem;
+  background-size: 200% auto;
+  animation: gradientFlow 6s linear infinite, fadeUp 0.8s ease both;
 }
 
 .hero-subtitle {
@@ -134,6 +139,7 @@
   line-height: 1.65;
   max-width: 680px;
   margin: 0 0 2.5rem;
+  animation: fadeUp 0.9s ease 0.12s both;
 }
 
 .hero-actions {
@@ -142,6 +148,7 @@
   justify-content: center;
   gap: 1rem;
   margin-bottom: 4rem;
+  animation: fadeUp 1s ease 0.22s both;
 }
 
 .btn-primary {
@@ -177,9 +184,17 @@
 }
 
 .stat-card {
+  position: relative;
+  overflow: hidden;
   padding: 1.5rem;
   border-radius: 1.25rem;
   text-align: left;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 12px 32px rgba(27, 168, 196, 0.18);
 }
 
 .stat-value {
@@ -249,6 +264,124 @@
   margin-bottom: 0.85rem;
 }
 
+/* Futuristic Holo Cards & Animations */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.holo-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.08) 45%,
+    rgba(52, 201, 149, 0.1) 50%,
+    transparent 55%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.holo-card:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 18px 42px rgba(27, 168, 196, 0.2), inset 0 0 24px rgba(34, 211, 238, 0.06);
+}
+
+.holo-card:hover::after {
+  transform: translateX(120%);
+}
+
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), var(--sj-emerald), transparent);
+  background-size: 200% 100%;
+  animation: borderSweep 4s linear infinite;
+}
+
+.holo-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.holo-icon {
+  color: var(--neon-blue);
+  font-size: 0.9rem;
+  animation: iconSpinPulse 6s ease-in-out infinite;
+}
+
+.holo-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--electric-cyan);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sj-emerald);
+  box-shadow: 0 0 10px var(--sj-emerald);
+  animation: dotPing 1.8s ease-in-out infinite;
+}
+
+@keyframes borderSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes dotPing {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25); }
+  50% { box-shadow: 0 4px 26px rgba(52, 201, 149, 0.45); }
+}
+
+@keyframes iconSpinPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(15deg); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Mission & Vision Grid */
 .two-col-grid {
   display: grid;
@@ -281,14 +414,28 @@
 }
 
 .service-card {
+  position: relative;
+  overflow: hidden;
   border-radius: 1.5rem;
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 14px 36px rgba(27, 168, 196, 0.18);
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
 }
 
 .service-icon {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   width: 44px;
   height: 44px;
   border-radius: 12px;
