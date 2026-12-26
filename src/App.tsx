@@ -122,9 +122,9 @@ function App() {
         <div className="navbar-inner">
           <a href="#top" className="brand-link">
             <span className="brand-logo-wrap">
-              <img src="/sj-logo.png" alt="SJ Digital Creatures" className="brand-logo" />
+              <img src="/logo.jpg" alt="Out of the box Solutions" className="brand-logo" />
             </span>
-            <span className="brand-name">SJ Digital Creatures</span>
+            <span className="brand-name">Out of the box Solutions</span>
           </a>
 
           <div className="nav-links">
@@ -149,10 +149,10 @@ function App() {
             AI-Native Software House & Venture Studio
           </div>
           <h1 className="hero-title text-gradient">
-            We Engineer Digital Creatures That Scale.
+            We Engineer Digital Solutions That Scale.
           </h1>
           <p className="hero-subtitle">
-            SJ Digital Creatures designs, builds, and launches high-margin software products — from AI automation engines and SaaS platforms to modern marketplaces and enterprise web applications.
+            Out of the box Solutions designs, builds, and launches high-margin software products — from AI automation engines and SaaS platforms to modern marketplaces and enterprise web applications.
           </p>
           <div className="hero-actions">
             <a href="#projects" className="btn-primary gradient-modern neon-glow-purple hover-lift">
@@ -325,7 +325,7 @@ function App() {
         <section id="contact" className="section">
           <div className="section-header">
             <span className="section-kicker">Get In Touch</span>
-            <h2 className="section-title">Contact SJ Digital Creatures</h2>
+            <h2 className="section-title">Contact Out of the box Solutions</h2>
             <p className="section-subtitle">
               Ready to build your next product or partner on a venture? This section is reserved and ready for your live email/CRM integration.
             </p>
@@ -338,7 +338,7 @@ function App() {
               <div className="contact-list">
                 <div className="contact-item">
                   <span className="contact-label">Email</span>
-                  <span className="contact-value">hello@sjdigitalcreatures.com</span>
+                  <span className="contact-value">hello@outoftheboxsolutions.com</span>
                 </div>
                 <div className="contact-item">
                   <span className="contact-label">Location</span>

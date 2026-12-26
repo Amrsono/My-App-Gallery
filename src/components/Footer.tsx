@@ -6,11 +6,11 @@ const Footer = () => {
       <div className="footer-content">
         <div className="footer-logo" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <img
-            src="/sj-logo.png"
-            alt="SJ Digital Creatures"
-            style={{ height: '28px', width: 'auto', background: '#fff', borderRadius: '8px', padding: '0.2rem 0.4rem' }}
+            src="/logo.jpg"
+            alt="Out of the box Solutions"
+            style={{ height: '32px', width: '32px', borderRadius: '8px', objectFit: 'cover' }}
           />
-          <span className="footer-brand">SJ Digital Creatures</span>
+          <span className="footer-brand">Out of the box Solutions</span>
         </div>
         <div className="footer-links">
           <a href="#mission">Mission</a>
@@ -20,7 +20,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} SJ Digital Creatures. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Out of the box Solutions. All rights reserved.</p>
       </div>
     </footer>
   );

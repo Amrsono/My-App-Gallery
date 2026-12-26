@@ -32,20 +32,20 @@
 }
 
 .brand-logo-wrap {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 0.3rem 0.55rem;
+  border-radius: 10px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(27, 168, 196, 0.25);
+  box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
+  border: 1px solid rgba(34, 211, 238, 0.25);
 }
 
 .brand-logo {
-  height: 32px;
-  width: auto;
+  height: 36px;
+  width: 36px;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .brand-name {
