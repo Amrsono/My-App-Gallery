@@ -189,7 +189,7 @@ function App() {
             <span className="section-kicker">Who We Are</span>
             <h2 className="section-title">Mission & Vision</h2>
             <p className="section-subtitle">
-              Reserved space for your company story, values, and leadership statement — ready for you to customize anytime.
+              We take ideas and transform them to reality
             </p>
           </div>
           <div className="two-col-grid">
