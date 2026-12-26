@@ -807,6 +807,48 @@
   }
 }
 
+/* Floating Back to Top Button */
+.back-to-top {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: rgba(10, 18, 32, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--neon-blue);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(34, 211, 238, 0.25);
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.back-to-top:hover {
+  border-color: var(--sj-emerald);
+  color: #ffffff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 26px rgba(52, 201, 149, 0.45);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-split {

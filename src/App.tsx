@@ -4,6 +4,7 @@ import AppCard, { type RepoData } from './components/AppCard';
 import Background3D from './components/Background3D';
 import Footer from './components/Footer';
 import TribalRibbons from './components/TribalRibbons';
+import BackToTop from './components/BackToTop';
 
 const SERVICES = [
   {
@@ -394,6 +395,7 @@ function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }
