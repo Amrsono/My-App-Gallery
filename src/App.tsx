@@ -257,9 +257,6 @@ function App() {
           <div className="section-header">
             <span className="section-kicker">Portfolio</span>
             <h2 className="section-title">Featured Projects & Proposals</h2>
-            <p className="section-subtitle">
-              Live repositories synced directly from GitHub with instant access to live deployments and executive PowerPoint proposal decks.
-            </p>
           </div>
 
           <div className="projects-toolbar">
