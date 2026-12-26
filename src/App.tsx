@@ -3,6 +3,7 @@ import './App.css';
 import AppCard, { type RepoData } from './components/AppCard';
 import Background3D from './components/Background3D';
 import Footer from './components/Footer';
+import TribalRibbons from './components/TribalRibbons';
 
 const SERVICES = [
   {
@@ -113,6 +114,7 @@ function App() {
   return (
     <div className="site-shell">
       <Background3D />
+      <TribalRibbons />
       <div className="bg-mesh">
         <div className="bg-orb-3" />
       </div>

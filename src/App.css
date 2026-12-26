@@ -696,6 +696,64 @@
   border-color: var(--neon-blue);
 }
 
+/* Tribal Tattoo Side Column Ribbons */
+.tribal-ribbons {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tribal-ribbon {
+  width: clamp(72px, 9vw, 130px);
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0.72;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 7, 10, 0.75) 0%,
+    rgba(30, 35, 42, 0.32) 35%,
+    rgba(120, 130, 145, 0.14) 55%,
+    rgba(5, 7, 10, 0.8) 100%
+  );
+  animation: ribbonBreathe 8s ease-in-out infinite;
+}
+
+.tribal-ribbon-left {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  border-left: 1px solid rgba(209, 213, 219, 0.14);
+}
+
+.tribal-ribbon-right {
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+  border-right: 1px solid rgba(209, 213, 219, 0.14);
+}
+
+.tribal-ribbon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tribal-ribbon-svg-right {
+  transform: scaleX(-1);
+}
+
+@keyframes ribbonBreathe {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.88; }
+}
+
+@media (max-width: 1180px) {
+  .tribal-ribbons {
+    display: none;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-split {
